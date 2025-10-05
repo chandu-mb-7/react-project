@@ -1,0 +1,50 @@
+/* Container for the info section */
+.info-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #f8f8f8;
+  padding: 12px 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+
+  /* Make it scrollable on small screens */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Individual info items */
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0; /* Prevent items from shrinking when scrolling */
+  margin: 0 10px;
+}
+
+/* Icon styling */
+.info-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Text styling */
+.info-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap; /* Keep text in one line */
+}
+
+/* Optional: scrollbar styling */
+.info-section::-webkit-scrollbar {
+  height: 6px;
+}
+.info-section::-webkit-scrollbar-thumb {
+  background-color: #f43397;
+  border-radius: 3px;
+}
+.info-section::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}

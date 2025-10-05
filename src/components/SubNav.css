@@ -1,0 +1,144 @@
+/* Root nav */
+.sub-nav {
+  position: relative;     /* so absolute submenu can be positioned relative to the whole nav */
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #e6e6e6;
+  z-index: 1000;
+  box-sizing: border-box;
+  margin-bottom: 0; /* no extra space below */
+}
+
+/* top-level labels row with horizontal scroll */
+.sub-nav-list {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 12px 20px;
+  list-style: none;
+
+  overflow-x: auto;                  /* horizontal scroll if too many labels */
+  -webkit-overflow-scrolling: touch; /* smooth scroll on mobile */
+  white-space: nowrap;               /* labels stay on one line */
+}
+
+/* optional: style scrollbar for top nav */
+.sub-nav-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.sub-nav-list::-webkit-scrollbar-thumb {
+  background-color: #f43397;
+  border-radius: 3px;
+}
+
+.sub-nav-list::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+/* each top-level item */
+.sub-nav-item {
+  position: static;
+}
+
+/* top label button */
+.cat-label {
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap; /* keep label in one line */
+}
+
+.cat-label:hover,
+.cat-label:focus {
+  color: #f43397; /* Meesho pink */
+  outline: none;
+}
+
+/* FULL-WIDTH dropdown container (initially hidden) */
+.submenu {
+  position: absolute;
+  left: 0;
+  top: 100%;           /* exactly below the sub-nav bar */
+  width: 100%;         /* full width of the nav area */
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(11, 12, 15, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none; /* avoids accidental hover when hidden */
+}
+
+/* show the submenu when hovering the li OR when inside via keyboard focus */
+.sub-nav-item:hover > .submenu,
+.sub-nav-item:focus-within > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* inner wrapper controls columns & central alignment */
+.submenu-inner {
+  display: flex;
+  gap: 40px;
+  padding: 20px 48px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* each column */
+.submenu-column {
+  min-width: 160px;
+  flex: 0 0 auto; /* columns sit side by side */
+}
+
+/* heading style (Meesho pink) */
+.submenu-heading {
+  color: #f43397;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 8px 0;
+}
+
+/* list inside column */
+.submenu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.submenu-item-link {
+  margin-bottom: 6px;
+}
+
+.submenu-item-link a {
+  text-decoration: none;
+  color: #333;
+  font-size: 13px;
+  display: block;
+  padding: 2px 0;
+}
+
+.submenu-item-link a:hover {
+  color: #f43397;
+}
+
+/* small responsive tweak: stack columns on narrow screens */
+@media (max-width: 900px) {
+  .submenu-inner {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 16px;
+  }
+  .submenu-column {
+    min-width: 45%;
+  }
+}
