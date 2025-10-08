@@ -1,60 +1,72 @@
-/* Container */
+/* Top Navigation */
 .top-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
+  padding: 10px 20px;
   background-color: #ffffff;
   border-bottom: 1px solid #e6e6e6;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* prevent wrapping */
 }
 
-/* LEFT */
+/* Left Section (Logo + Search) */
 .top-nav-left {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   flex: 1;
+  min-width: 0; /* allow child to shrink */
+}
+/* Logo image */
+.logo-img {
+  height: 28px; /* matches Meesho official desktop logo */
+  width: auto;
+  display: block;
 }
 
-/* Logo */
-.logo {
-  font-size: 22px;
-  font-weight: 800;
-  color: #9d408f;
-  text-transform: lowercase;
-  letter-spacing: 0.6px;
-}
 
-/* Search input (with search icon inside) */
-/* Search input (white background + search icon inside) */
+/* Search Bar */
 .search-input {
   width: 100%;
-  max-width: 680px;
-  padding: 11px 14px 11px 35px; /* left padding for icon */
+  max-width: 600px;
+  min-width: 120px; /* minimum width when shrinking */
+  padding: 10px 14px 10px 38px;
   border: 1px solid #e0e0e0;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
+  font-family: 'Roboto', sans-serif;
   color: #111;
-  background-color: #fff; /* explicitly set white background */
+  background-color: #fff;
   background-image: url('data:image/svg+xml;utf8,<svg fill="%23666" height="16" viewBox="0 0 512 512" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M505 442.7L405.3 343c28.4-34.9 45.7-79.5 45.7-128.7C451 96.5 354.5 0 231 0S11 96.5 11 214.3s96.5 214.3 214.3 214.3c49.2 0 93.8-17.3 128.7-45.7l99.7 99.7c4.7 4.7 12.3 4.7 17 0l13.3-13.3c4.7-4.7 4.7-12.3 0-17zM231 382.3c-93.2 0-168.9-75.7-168.9-168.9S137.8 44.5 231 44.5s168.9 75.7 168.9 168.9-75.7 168.9-168.9 168.9z"/></svg>');
   background-repeat: no-repeat;
-  background-position: 12px center; /* icon position */
+  background-position: 12px center;
+  box-sizing: border-box;
+  flex-shrink: 1; /* allows search input to shrink */
 }
 
-
 .search-input::placeholder {
-  color: #666;
+  color: #999;
   opacity: 1;
 }
 
-/* RIGHT */
+/* Right Section (Icons / Nav Items) */
 .top-nav-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  flex-shrink: 0; /* do NOT shrink */
+  white-space: nowrap; /* prevent wrapping */
 }
 
-/* Vertical divider */
+/* Divider */
 .divider {
   width: 1px;
   height: 34px;
@@ -62,7 +74,7 @@
   margin: 0 10px;
 }
 
-/* Generic nav item */
+/* Nav items */
 .nav-item {
   display: flex;
   align-items: center;
@@ -70,69 +82,73 @@
   cursor: pointer;
 }
 
-/* Two-line items */
 .two-line {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 6px 8px;
+  gap: 2px;
+  padding: 4px 8px;
 }
 
-/* top small label */
 .nav-top {
-  font-size: 14px;
+  font-size: 13px;
   color: #575252;
 }
 
-/* bottom main label */
 .nav-bottom {
-  font-size: 14px;
+  font-size: 13px;
   color: #5c5656;
 }
 
-/* Icon-below style */
 .icon-below {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
+  gap: 4px;
+  padding: 4px 8px;
 }
 
 .nav-icon-btm {
-  font-size: 15px;
+  font-size: 14px;
   color: #393535;
 }
 
-/* Hover states */
 .nav-item:hover .nav-bottom,
 .nav-item:hover .nav-top,
 .nav-item:hover .nav-icon-btm {
-  color: #000000;
+  color: #000;
 }
 
-/* Small screen adjustments */
+/* Tablet */
 @media (max-width: 900px) {
   .search-input {
     max-width: 420px;
+    font-size: 13px;
   }
 }
 
+/* Mobile */
 @media (max-width: 600px) {
   .top-nav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 10px 14px;
+    flex-direction: row; /* keep icons in one row */
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 12px;
   }
 
   .top-nav-left {
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .search-input {
+    max-width: 250px; /* compress search bar */
+    font-size: 12px;
   }
 
   .top-nav-right {
-    justify-content: center;
-    gap: 20px;
+    gap: 10px;
+    flex-shrink: 0;
   }
 
   .divider {
@@ -140,14 +156,14 @@
   }
 
   .nav-top {
-    font-size: 16px;
+    font-size: 12px;
   }
 
   .nav-bottom {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .nav-icon-btm {
-    font-size: 16px;
+    font-size: 13px;
   }
 }

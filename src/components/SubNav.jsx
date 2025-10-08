@@ -100,6 +100,20 @@ const categories = [
       { heading: "Sports", items: ["Badminton","Skating","Football","Cricket"] },
     ],
   },
+  {
+    label: "Sports",
+    submenu: [
+      { heading: "Fitness", items: ["Yoga","Hand Grip Strengthener","Tummy trimmers","Skipping Ropes","Sweat Belts"] },
+      { heading: "Sports", items: ["Badminton","Skating","Football","Cricket"] },
+    ],
+  },
+  {
+    label: "Sports",
+    submenu: [
+      { heading: "Fitness", items: ["Yoga","Hand Grip Strengthener","Tummy trimmers","Skipping Ropes","Sweat Belts"] },
+      { heading: "Sports", items: ["Badminton","Skating","Football","Cricket"] },
+    ],
+  },
 ];
 
 const SubNav = () => {

@@ -1,0 +1,78 @@
+.brand-container {
+  background-color: #fff;
+  padding: 16px 0;
+}
+
+.brands-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 8px;
+}
+
+.brands-title {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.verify-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.view-more-btn {
+  background: none;
+  border: none;
+  color: #82007e;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.view-more-btn:hover {
+  text-decoration: underline;
+}
+
+.brands-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  padding: 8px 0;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.brands-row::-webkit-scrollbar {
+  display: none;
+}
+
+.brand-card {
+  flex: 0 0 auto;
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.brand-card:hover {
+  transform: scale(1.05);
+}
+
+.brand-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+
+

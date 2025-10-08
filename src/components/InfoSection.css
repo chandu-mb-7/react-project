@@ -1,31 +1,54 @@
-/* Container for the info section */
-.info-section {
+/* Outer pinkish wrapper */
+.info-section-wrapper {
+  background-color: #fff0f6; /* soft pink background */
+  border-top: 1px solid #f2d8e4;
+  border-bottom: 1px solid #f2d8e4;
   display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background-color: #f8f8f8;
-  padding: 12px 20px;
-  margin: 20px 0;
-  border-radius: 8px;
-
-  /* Make it scrollable on small screens */
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  justify-content: center;
+  padding: 10px 0;
 }
 
-/* Individual info items */
+/* Main white box */
+.info-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 20px;
+  width: 100%;
+  max-width: 1210px;
+  overflow: hidden; /* remove scrollbars */
+  gap: 0px;
+}
+
+/* Each item (icon + text) */
 .info-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0; /* Prevent items from shrinking when scrolling */
-  margin: 0 10px;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 0 15px;
+  position: relative;
+}
+
+/* Add vertical divider except for last item */
+.info-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 16px;
+  width: 1px;
+  background-color: #e6e6e6;
 }
 
 /* Icon styling */
 .info-icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
 }
 
@@ -33,18 +56,27 @@
 .info-text {
   font-size: 14px;
   font-weight: 600;
-  color: #333;
-  white-space: nowrap; /* Keep text in one line */
+  color: #333333;
+  white-space: nowrap;
 }
 
-/* Optional: scrollbar styling */
-.info-section::-webkit-scrollbar {
-  height: 6px;
-}
-.info-section::-webkit-scrollbar-thumb {
-  background-color: #f43397;
-  border-radius: 3px;
-}
-.info-section::-webkit-scrollbar-track {
-  background-color: #f1f1f1;
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .info-section {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+
+  .info-text {
+    font-size: 13px;
+  }
+
+  .info-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .info-item:not(:last-child)::after {
+    height: 12px;
+  }
 }

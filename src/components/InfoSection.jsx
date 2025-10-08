@@ -1,35 +1,39 @@
 import React from "react";
 import "./InfoSection.css";
 
-// Array of info items
+const InfoSection = () => {
+  
 const infoItems = [
   {
-    icon: "https://cdn-icons-png.flaticon.com/512/190/190411.png", // Example icon
+    icon: "/icons/returns.svg",
     text: "7 Days Easy Return",
-    alt: "Easy Return",
   },
   {
-    icon: "https://cdn-icons-png.flaticon.com/512/2910/2910762.png",
+    icon: "/icons/cod.svg",
     text: "Cash on Delivery",
-    alt: "Cash on Delivery",
   },
   {
-    icon: "https://cdn-icons-png.flaticon.com/512/1046/1046784.png",
+    icon: "/icons/lowest-price.svg",
     text: "Lowest Prices",
-    alt: "Lowest Prices",
   },
 ];
 
-const InfoSection = () => {
   return (
-    <section className="info-section">
-      {infoItems.map((item) => (
-        <div key={item.text} className="info-item">
-          <img src={item.icon} alt={item.alt} className="info-icon" />
-          <span className="info-text">{item.text}</span>
-        </div>
-      ))}
-    </section>
+    <div className="info-section-wrapper">
+      <div className="info-section">
+        {infoItems.map((item, index) => (
+          <div className="info-item" key={index}>
+            <img
+              src={item.icon}
+              alt={item.text}
+              className="info-icon"
+              loading="lazy"
+            />
+            <span className="info-text">{item.text}</span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 };
 

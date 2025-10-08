@@ -1,0 +1,105 @@
+/* src/components/GoldBanner.css */
+.gold-banner {
+  position: relative;
+  background-color: #2a1b0a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.banner-image {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.banner-text {
+  position: absolute;
+  top: 83%;  
+  left: 13%;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.shop-btn {
+  border: 1px solid #f4d49a;
+  color: #f4d49a;
+  background-color: transparent;
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 8px 22px;
+  transition: 0.3s ease;
+}
+
+.shop-btn:hover {
+  background-color: #f4d49a;
+  color: #2a1b0a;
+}
+
+/* Category cards top-right */
+.category-grid {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 40px 60px;
+}
+
+.category-card {
+  width: 130px;
+  border-radius: 10px;
+  background-color: rgba(30, 20, 10, 0.7);
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(244, 212, 154, 0.3);
+}
+
+.category-img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Responsive layout */
+@media (max-width: 992px) {
+  .category-grid {
+    top: 5%;
+    right: 3%;
+    grid-gap: 25px 40px;
+  }
+
+  .category-card {
+    width: 110px;
+  }
+
+  .banner-text {
+    top: 78%;
+    left: 6%;
+  }
+}
+
+@media (max-width: 576px) {
+  .category-grid {
+    position: static;
+    margin: 20px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .category-card {
+    width: 45%;
+  }
+
+  .banner-text {
+    position: static;
+    text-align: center;
+    margin-top: 15px;
+  }
+}

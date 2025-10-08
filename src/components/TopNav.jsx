@@ -6,20 +6,28 @@ const TopNav = () => {
   return (
     <header className="top-nav">
       <div className="top-nav-left">
-        <div className="logo">meesho</div>
+  <a href="/" className="logo">
+    <img
+      src="https://www.meesho.com/assets/svgicons/meeshoLogo.svg"
+      alt="Meesho Logo"
+      className="logo-img"
+      loading="lazy"
+    />
+  </a>
 
-        <input
-          className="search-input"
-          type="text"
-          placeholder="Try Saree, Kurti or Search by Product Code"
-        />
-      </div>
+  <input
+    type="text"
+    className="search-input"
+    placeholder="Search for products, brands and more"
+  />
+</div>
+
 
       <div className="top-nav-right">
         {/* Become a Supplier */}
         <div className="nav-item two-line">
-          <span className="nav-top">Become</span>
-          <span className="nav-top">a</span>
+          <span className="nav-top">Become a</span>
+         
           <span className="nav-bottom">Supplier</span>
         </div>
 

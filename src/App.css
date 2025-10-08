@@ -40,3 +40,11 @@
 .read-the-docs {
   color: #888;
 }
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;  /* hides both horizontal & vertical scrollbars */
+  height: 100%;                /* ensures layout fits the viewport */
+  width: 100%;
+}
+
